@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<libosinfo version="0.0.1">
+  <!-- Policorp OS 13.1 - UEFI ONLY (BIOS EXPLICITAMENTE NÃO SUPORTADO) -->
+  <os id="http://policorp.org/policorp-13.1">
+    <short-id>policorp13.1</short-id>
+    <name>Policorp 13.1</name>
+    <version>13.1</version>
+    <vendor>Policorp</vendor>
+    <family>linux</family>
+    <distro>policorp</distro>
+    <release-status>stable</release-status>
+
+    <!-- FIRMWARE: APENAS UEFI -->
+    <firmware arch="x86_64">
+      <entry type="bios" supported="false"/>
+      <entry type="efi">
+        <secure-boot supported="true" default="true"/>
+      </entry>
+    </firmware>
+
+    <devices>
+      <device id="http://pcisig.com/pci/1033/0194"/> <!-- nec-xhci -->
+      <device id="http://pcisig.com/pci/1af4/1000"/> <!-- virtio-net -->
+      <device id="http://pcisig.com/pci/1af4/1001"/> <!-- virtio-block -->
+      <device id="http://pcisig.com/pci/1af4/1002"/> <!-- virtio-balloon -->
+      <device id="http://pcisig.com/pci/1af4/1003"/> <!-- virtio-console -->
+      <device id="http://pcisig.com/pci/1af4/1004"/> <!-- virtio-scsi -->
+      <device id="http://pcisig.com/pci/1af4/1005"/> <!-- virtio-rng -->
+      <device id="http://pcisig.com/pci/1af4/1009"/> <!-- virtio-9p -->
+      <device id="http://pcisig.com/pci/1af4/1041"/> <!-- virtio1.0-net -->
+      <device id="http://pcisig.com/pci/1af4/1042"/> <!-- virtio1.0-block -->
+      <device id="http://pcisig.com/pci/1af4/1043"/> <!-- virtio1.0-console -->
+      <device id="http://pcisig.com/pci/1af4/1044"/> <!-- virtio1.0-rng -->
+      <device id="http://pcisig.com/pci/1af4/1045"/> <!-- virtio1.0-balloon -->
+      <device id="http://pcisig.com/pci/1af4/1048"/> <!-- virtio1.0-scsi -->
+      <device id="http://pcisig.com/pci/1af4/1049"/> <!-- virtio1.0-9p -->
+      <device id="http://pcisig.com/pci/1af4/1052"/> <!-- virtio1.0-input -->
+      <device id="http://pcisig.com/pci/1b36/0004"/> <!-- qemu-xhci -->
+      <device id="http://pcisig.com/pci/1b36/0100"/> <!-- qxl -->
+      <device id="http://pcisig.com/pci/8086/10d3"/> <!-- e1000e -->
+      <device id="http://pcisig.com/pci/8086/2415"/> <!-- ac97 -->
+      <device id="http://pcisig.com/pci/8086/2668"/> <!-- ich6 -->
+      <device id="http://pcisig.com/pci/8086/293e"/> <!-- ich9-hda -->
+      <device id="http://qemu.org/chipset/x86/q35"/> <!-- qemu-x86-q35 -->
+    </devices>
+
+    <!-- RECURSOS MÍNIMOS E RECOMENDADOS -->
+    <resources arch="all">
+      <minimum>
+        <ram>536870912</ram>        <!-- 512 MB -->
+        <storage>5368709120</storage> <!-- 5 GB -->
+        <cpu>1</cpu>
+        <n-cpus min="1"/>
+      </minimum>
+      <recommended>
+        <ram>4294967296</ram>        <!-- 4 GB -->
+        <storage>16106127360</storage> <!-- 15 GB -->
+        <cpu>2</cpu>
+        <n-cpus min="2"/>
+      </recommended>
+    </resources>
+
+    <!-- MÍDIA DE INSTALAÇÃO -->
+    <media arch="x86_64">
+      <iso>
+        <volume-id>Policorp-Live</volume-id>
+        <system-id>LINUX</system-id>
+      </iso>
+    </media>
+  </os>
+</libosinfo>
