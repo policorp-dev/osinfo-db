@@ -1,0 +1,96 @@
+<libosinfo version="0.0.1">
+<!-- Licensed under the GNU General Public License version 2 or later.
+     See http://www.gnu.org/licenses/ for a copy of the license text -->
+  <os id="http://debian.org/debian/testing">
+    <short-id>debiantesting</short-id>
+    <name>Debian testing</name>
+    <version>testing</version>
+    <vendor>Debian Project</vendor>
+    <family>linux</family>
+    <distro>debian</distro>
+    <upgrades id="http://debian.org/debian/12"/>
+    <derives-from id="http://debian.org/debian/12"/>
+
+    <resources arch="all">
+      <minimum>
+        <cpu>1000000000</cpu>
+        <n-cpus>1</n-cpus>
+        <ram>1073741824</ram>
+        <storage>10737418240</storage>
+      </minimum>
+      <recommended>
+        <cpu>1000000000</cpu>
+        <ram>2147483648</ram>
+        <storage>21474836480</storage>
+      </recommended>
+    </resources>
+
+    <variant id="universal">
+      <name>Debian testing</name>
+    </variant>
+    <variant id="universal-netinst">
+      <name>Debian testing</name>
+    </variant>
+    <variant id="live">
+      <name>Debian testing (Live)</name>
+    </variant>
+
+    <media arch="x86_64">
+      <variant id="universal-netinst"/>
+      <url>https://cdimage.debian.org/cdimage/weekly-builds/amd64/iso-cd/debian-testing-amd64-netinst.iso</url>
+      <iso>
+        <volume-id>Debian testing amd64 n</volume-id>
+      </iso>
+      <kernel>install.amd/vmlinuz</kernel>
+      <initrd>install.amd/initrd.gz</initrd>
+    </media>
+    <media arch="i686">
+      <variant id="universal-netinst"/>
+      <iso>
+        <volume-id>Debian testing i386 n</volume-id>
+      </iso>
+      <kernel>install.386/vmlinuz</kernel>
+      <initrd>install.386/initrd.gz</initrd>
+    </media>
+
+    <media arch="x86_64">
+      <variant id="universal"/>
+      <url>https://cdimage.debian.org/cdimage/weekly-builds/amd64/iso-dvd/debian-testing-amd64-DVD-1.iso</url>
+      <iso>
+        <volume-id>Debian testing amd64 1</volume-id>
+      </iso>
+      <kernel>install.amd/vmlinuz</kernel>
+      <initrd>install.amd/initrd.gz</initrd>
+    </media>
+    <media arch="i686">
+      <variant id="universal"/>
+      <iso>
+        <volume-id>Debian testing i386 1</volume-id>
+      </iso>
+      <kernel>install.386/vmlinuz</kernel>
+      <initrd>install.386/initrd.gz</initrd>
+    </media>
+
+    <!-- Live -->
+    <media arch="x86_64" live="true">
+      <variant id="live"/>
+      <url>https://get.debian.org/images/weekly-live-builds/amd64/iso-hybrid/debian-live-testing-amd64-gnome.iso</url>
+      <iso>
+        <volume-id>d-live testing .. amd64</volume-id>
+      </iso>
+      <kernel>install/gtk/vmlinuz</kernel>
+      <initrd>install/gtk/initrd.gz</initrd>
+    </media>
+
+    <tree arch="x86_64">
+      <url>http://deb.debian.org/debian/dists/testing/main/installer-amd64</url>
+      <kernel>current/images/netboot/debian-installer/amd64/linux</kernel>
+      <initrd>current/images/netboot/debian-installer/amd64/initrd.gz</initrd>
+    </tree>
+
+    <installer>
+      <script id='http://debian.org/debian/preseed/jeos'/>
+      <script id='http://debian.org/debian/preseed/desktop'/>
+    </installer>
+  </os>
+</libosinfo>
