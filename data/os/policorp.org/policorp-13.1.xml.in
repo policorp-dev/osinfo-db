@@ -1,20 +1,15 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <libosinfo version="0.0.1">
+<!-- Licensed under the GNU General Public License version 2 or later.
+     See http://www.gnu.org/licenses/ for a copy of the license text -->
   <os id="http://policorp.org/policorp-13.1">
     <short-id>policorp13.1</short-id>
     <name>Policorp 13.1</name>
-    <version>13.1</version>
     <vendor>Policorp</vendor>
     <family>linux</family>
-    <distro>policorp</distro>
-    <release-status>stable</release-status>
-
-    <firmware arch="x86_64">
-      <entry type="bios" supported="false"/>
-      <entry type="efi">
-        <secure-boot supported="true" default="true"/>
-      </entry>
-    </firmware>
+    <distro>policorplinux</distro>
+    
+    <firmware arch="x86_64" type="efi"/>
+    <firmware arch="x86_64" type="bios" supported="false"/>
 
     <devices>
       <device id="http://pcisig.com/pci/1033/0194"/> <!-- nec-xhci -->
@@ -40,19 +35,26 @@
       <device id="http://pcisig.com/pci/8086/2668"/> <!-- ich6 -->
       <device id="http://pcisig.com/pci/8086/293e"/> <!-- ich9-hda -->
       <device id="http://qemu.org/chipset/x86/q35"/> <!-- qemu-x86-q35 -->
+      <device id="http://usb.org/usb/80ee/0021"/> <!-- tablet -->
     </devices>
 
-    <resources arch="all">
+   <resources arch="all">
+      <minimum>
+        <cpu>1000000000</cpu>
+        <n-cpus>1</n-cpus>
+        <ram>1073741824</ram>
+        <storage>10737418240</storage>
+      </minimum>
       <recommended>
-        <ram>4294967296</ram>        <!-- 4 GB -->
-        <storage>16106127360</storage> <!-- 15 GB -->
+        <cpu>1000000000</cpu>
+        <ram>2147483648</ram>
+        <storage>21474836480</storage>
       </recommended>
     </resources>
 
-    <media arch="x86_64">
+    <media arch="x86_64" live="true">
       <iso>
         <volume-id>Policorp-Live</volume-id>
-        <system-id>LINUX</system-id>
       </iso>
     </media>
   </os>
