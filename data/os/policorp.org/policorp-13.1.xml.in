@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <libosinfo version="0.0.1">
-  <!-- Policorp OS 13.1 - UEFI ONLY (BIOS EXPLICITAMENTE NÃO SUPORTADO) -->
   <os id="http://policorp.org/policorp-13.1">
     <short-id>policorp13.1</short-id>
     <name>Policorp 13.1</name>
@@ -10,7 +9,6 @@
     <distro>policorp</distro>
     <release-status>stable</release-status>
 
-    <!-- FIRMWARE: APENAS UEFI -->
     <firmware arch="x86_64">
       <entry type="bios" supported="false"/>
       <entry type="efi">
@@ -44,23 +42,13 @@
       <device id="http://qemu.org/chipset/x86/q35"/> <!-- qemu-x86-q35 -->
     </devices>
 
-    <!-- RECURSOS MÍNIMOS E RECOMENDADOS -->
     <resources arch="all">
-      <minimum>
-        <ram>536870912</ram>        <!-- 512 MB -->
-        <storage>5368709120</storage> <!-- 5 GB -->
-        <cpu>1</cpu>
-        <n-cpus min="1"/>
-      </minimum>
       <recommended>
         <ram>4294967296</ram>        <!-- 4 GB -->
         <storage>16106127360</storage> <!-- 15 GB -->
-        <cpu>2</cpu>
-        <n-cpus min="2"/>
       </recommended>
     </resources>
 
-    <!-- MÍDIA DE INSTALAÇÃO -->
     <media arch="x86_64">
       <iso>
         <volume-id>Policorp-Live</volume-id>
